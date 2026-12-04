@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRENDYBHAI22 | Store Admin — Edit Rates &amp; Photos</title>
+  <meta name="description" content="TRENDYBHAI22 Store Admin Dashboard to edit product rates, upload new photos, and manage streetwear catalog items." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="admin-header">
+    <div class="admin-container admin-header__inner">
+      <div class="admin-brand">
+        <a href="index.html" class="admin-brand__wordmark">TRENDYBHAI22</a>
+        <span class="admin-brand__badge">STORE ADMIN</span>
+      </div>
+
+      <div class="admin-status-pill" id="admin-sync-pill" title="Persistence backend status">
+        <span class="status-dot" id="admin-status-dot"></span>
+        <span id="admin-status-text">Checking server sync...</span>
+      </div>
+
+      <div class="admin-header__actions">
+        <a href="index.html" class="adm-btn adm-btn--ghost">View Storefront &rarr;</a>
+        <a href="collections.html" class="adm-btn adm-btn--ghost">Collections</a>
+        <button type="button" class="adm-btn adm-btn--primary" id="admin-open-add-btn">+ Add New Item</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-container admin-main">
+    <!-- Summary Stats -->
+    <section class="admin-stats" aria-label="Catalog overview">
+      <div class="stat-card">
+        <span class="stat-card__label">Active Products</span>
+        <strong class="stat-card__val" id="stat-total-items">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Edited Rates / Details</span>
+        <strong class="stat-card__val" id="stat-edited-items">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Newly Added Items</span>
+        <strong class="stat-card__val" id="stat-added-items">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Total Photos</span>
+        <strong class="stat-card__val" id="stat-total-photos">0</strong>
+      </div>
+    </section>
+
+    <!-- Controls & Category Filters -->
+    <section class="admin-toolbar">
+      <div class="admin-toolbar__top">
+        <div class="admin-search-wrap">
+          <input type="search" id="admin-search-input" class="adm-input" placeholder="Search item name, ID, or category (e.g. hoodie, jacket, jeans, racing)..." aria-label="Search catalog items" />
+        </div>
+        <div class="admin-toolbar__right">
+          <button type="button" class="adm-btn adm-btn--outline" id="admin-export-btn">Export Overrides (.js)</button>
+          <button type="button" class="adm-btn adm-btn--danger-outline" id="admin-reset-all-btn">Reset All Edits</button>
+        </div>
+      </div>
+
+      <div class="admin-category-pills" id="admin-category-pills" role="tablist" aria-label="Filter by category"></div>
+    </section>
+
+    <!-- Catalog Table / Card List -->
+    <section class="admin-catalog" aria-label="Editable product catalog">
+      <div class="admin-catalog__meta">
+        <span id="admin-results-label">Showing 0 items</span>
+        <span class="admin-hint">Tip: Edit any rate inline and click <strong>Save</strong>, or click <strong>+ Photo</strong> / <strong>Manage Photos</strong> to upload photos from your device.</span>
+      </div>
+
+      <div class="admin-items-list" id="admin-items-list"></div>
+    </section>
+  </main>
+
+  <!-- Edit Item / Manage Photos Modal -->
+  <div class="adm-modal-backdrop" id="admin-edit-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="adm-modal">
+      <div class="adm-modal__head">
+        <div>
+          <span class="adm-modal__eyebrow" id="modal-eyebrow-text">EDIT PRODUCT</span>
+          <h2 id="modal-title-text">Edit Rate &amp; Manage Photos</h2>
+        </div>
+        <button type="button" class="adm-icon-close" id="admin-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="admin-product-form" class="adm-form">
+        <input type="hidden" id="form-item-id" />
+        <input type="hidden" id="form-is-new" value="0" />
+
+        <div class="adm-form__grid">
+          <label class="adm-field adm-field--wide">
+            <span>Product Name *</span>
+            <input type="text" id="form-item-name" class="adm-input" required placeholder="e.g. Heavyweight Solan Drop Hoodie" />
+          </label>
+
+          <label class="adm-field">
+            <span>Rate / Price (&#8377; INR) *</span>
+            <input type="number" id="form-item-price" class="adm-input" min="1" step="1" required placeholder="2299" />
+          </label>
+
+          <label class="adm-field">
+            <span>Category *</span>
+            <select id="form-item-category" class="adm-input" required></select>
+          </label>
+
+          <label class="adm-field">
+            <span>Sizes (comma separated)</span>
+            <input type="text" id="form-item-sizes" class="adm-input" placeholder="S, M, L, XL" />
+          </label>
+
+          <label class="adm-field">
+            <span>Highlight Tags</span>
+            <div class="adm-checks">
+              <label><input type="checkbox" id="form-flag-new" /> New Arrival</label>
+              <label><input type="checkbox" id="form-flag-trending" /> Trending</label>
+              <label><input type="checkbox" id="form-flag-bestseller" /> Best Seller</label>
+            </div>
+          </label>
+
+          <label class="adm-field adm-field--wide">
+            <span>Description</span>
+            <textarea id="form-item-desc" class="adm-input adm-textarea" rows="3" placeholder="Fabric weight, fit, details..."></textarea>
+          </label>
+        </div>
+
+        <!-- Photo Management -->
+        <div class="adm-photos-section">
+          <div class="adm-photos-section__head">
+            <div>
+              <strong>Product Photos</strong>
+              <p class="adm-hint">First photo is used as the primary storefront cover. Upload PNG/JPG/WEBP files or add image path/URL.</p>
+            </div>
+            <label class="adm-btn adm-btn--primary adm-upload-label">
+              + Upload Photos
+              <input type="file" id="form-photo-upload" accept="image/*" multiple hidden />
+            </label>
+          </div>
+
+          <div class="adm-photo-url-row">
+            <input type="text" id="form-photo-url-input" class="adm-input" placeholder="Or paste image path / URL (e.g. images/hoodie-perrobco-black.jpg or https://...)" />
+            <button type="button" class="adm-btn adm-btn--outline" id="form-add-url-btn">Add Photo URL</button>
+          </div>
+
+          <div class="adm-photo-grid" id="form-photo-grid"></div>
+        </div>
+
+        <div class="adm-modal__footer">
+          <button type="button" class="adm-btn adm-btn--danger-outline" id="form-delete-btn">Hide / Delete Item</button>
+          <div class="adm-modal__footer-right">
+            <button type="button" class="adm-btn adm-btn--outline" id="admin-modal-cancel">Cancel</button>
+            <button type="submit" class="adm-btn adm-btn--primary">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/catalog-overrides.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

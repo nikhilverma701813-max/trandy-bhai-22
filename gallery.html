@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lookbook &amp; Gallery | TRENDYBHAI22</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="navbar-pill">
+        <a href="index.html" class="navbar__logo" aria-label="TRENDYBHAI22 Home"><img src="assets/logo.svg" alt="TRENDYBHAI22" height="36" /></a>
+        <nav class="navbar__nav">
+          <a href="index.html" class="navbar__link">Home</a>
+          <a href="collections.html" class="navbar__link">Collections</a>
+          <a href="new-arrivals.html" class="navbar__link">New Arrivals</a>
+          <a href="gallery.html" class="navbar__link is-active">Gallery</a>
+          <a href="about.html" class="navbar__link">About</a>
+          <a href="contact.html" class="navbar__link">Visit Store</a>
+        </nav>
+        <div class="navbar__actions">
+          <button type="button" class="icon-btn" id="global-search-open" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+          <button type="button" class="icon-btn bag-btn" id="bag-open-btn" aria-label="Style Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="bag-btn__count" data-bag-count>0</span></button>
+          <button type="button" class="icon-btn navbar__toggle" id="mobile-menu-toggle" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="search-drawer" id="search-drawer"><div class="container"><form class="search-drawer__form" id="global-search-form"><input type="search" id="global-search-input" class="search-drawer__input" placeholder="Search styles..." /><button type="submit" class="btn btn--primary btn--sm">Search</button><button type="button" class="icon-btn" id="global-search-close">&times;</button></form><div class="search-drawer__results" id="global-search-results"></div></div></div>
+  <div class="mobile-backdrop" id="mobile-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer"><div><div class="mobile-drawer__head"><img src="assets/logo-light.svg" alt="TRENDYBHAI22" height="28" /><button type="button" class="icon-btn" id="mobile-drawer-close">&times;</button></div><nav class="mobile-drawer__nav"><a href="index.html" class="mobile-drawer__link">Home</a><a href="collections.html" class="mobile-drawer__link">Collections</a><a href="new-arrivals.html" class="mobile-drawer__link">New Arrivals</a><a href="gallery.html" class="mobile-drawer__link is-active">Gallery</a><a href="about.html" class="mobile-drawer__link">About</a><a href="contact.html" class="mobile-drawer__link">Visit Store</a></nav></div><div class="mobile-drawer__footer"><button type="button" class="btn btn--whatsapp" data-whatsapp-general>WhatsApp Store</button></div></aside>
+  <aside class="bag-drawer" id="bag-drawer"><div><div class="mobile-drawer__head"><span class="section-title gradient-text--glass" style="font-size:1.9rem;">Style Bag</span><button type="button" class="icon-btn" id="bag-close-btn">&times;</button></div></div><div class="bag-items" id="bag-items-list"></div><div class="mobile-drawer__footer"><div style="display:flex; justify-content:space-between;"><span>Total</span><strong id="bag-total-price">&#8377;0</strong></div><button type="button" class="btn btn--whatsapp" id="bag-whatsapp-btn">Enquire Bag on WhatsApp</button></div></aside>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__card">
+          <h1 class="page-hero__title">Lookbook &amp; Gallery</h1>
+          <p>Tap any visual to zoom into our streetwear, hoodies, baggy denim &amp; physical store.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="filter-pills" id="gallery-filter-tabs" style="margin-bottom: 1.75rem;">
+          <button type="button" class="filter-pill is-active" data-gallery-filter="all">All</button>
+          <button type="button" class="filter-pill" data-gallery-filter="streetwear">Hoodies &amp; Denim</button>
+          <button type="button" class="filter-pill" data-gallery-filter="store">Store Floor</button>
+          <button type="button" class="filter-pill" data-gallery-filter="tailored">Tailored &amp; Ethnic</button>
+        </div>
+
+        <div class="lookbook-grid" id="gallery-masonry">
+          <div class="lookbook-item lookbook-item--lg" data-gallery-type="streetwear" data-lightbox-src="images/hoodie-perrobco-black.jpg" data-lightbox-caption="Perrobco Clandestine Heavyweight Hoodie"><img src="images/hoodie-perrobco-black.jpg" alt="Perrobco Black Hoodie" loading="lazy" /><div class="lookbook-item__caption">Perrobco Black Hoodie</div></div>
+          <div class="lookbook-item lookbook-item--md" data-gallery-type="streetwear" data-lightbox-src="images/hoodie-zip-vault-4pack.jpg" data-lightbox-caption="Graphic Zip Hoodie Vault"><img src="images/hoodie-zip-vault-4pack.jpg" alt="Graphic Zip Hoodie Vault" loading="lazy" /><div class="lookbook-item__caption">Graphic Zip Vault</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="streetwear" data-lightbox-src="images/hoodie-eyes-cream.jpg" data-lightbox-caption="Eyes of Life Cream Hoodie"><img src="images/hoodie-eyes-cream.jpg" alt="Eyes of Life Cream Hoodie" loading="lazy" /><div class="lookbook-item__caption">Eyes of Life Cream</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="streetwear" data-lightbox-src="images/jeans-layered-varsity-1.jpg" data-lightbox-caption="Layered Varsity 75 Wide Jeans"><img src="images/jeans-layered-varsity-1.jpg" alt="Varsity 75 Layered Jeans" loading="lazy" /><div class="lookbook-item__caption">Varsity 75 Jeans</div></div>
+          <div class="lookbook-item lookbook-item--md" data-gallery-type="streetwear" data-lightbox-src="images/jeans-multiwash-stack.jpg" data-lightbox-caption="Multi-Wash Baggy Denim"><img src="images/jeans-multiwash-stack.jpg" alt="Multi-Wash Baggy Jeans" loading="lazy" /><div class="lookbook-item__caption">Baggy Jeans Stack</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="streetwear" data-lightbox-src="images/jacket-denim-sherpa-1.jpg" data-lightbox-caption="Quilted Denim Shearling Bomber"><img src="images/jacket-denim-sherpa-1.jpg" alt="Quilted Denim Bomber" loading="lazy" /><div class="lookbook-item__caption">Shearling Bomber</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="streetwear" data-lightbox-src="images/jacket-toggle-black-solo.jpg" data-lightbox-caption="Toggle Collar Three-Stripe Jacket"><img src="images/jacket-toggle-black-solo.jpg" alt="Toggle Collar Jacket" loading="lazy" /><div class="lookbook-item__caption">Toggle Collar Edit</div></div>
+          <div class="lookbook-item lookbook-item--md" data-gallery-type="store" data-lightbox-src="images/store-exterior-front.webp" data-lightbox-caption="TRENDYBHAI22 Solan Storefront"><img src="images/store-exterior-front.webp" alt="TRENDYBHAI22 Storefront" loading="lazy" /><div class="lookbook-item__caption">Solan Storefront</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="store" data-lightbox-src="images/store-interior-counter.webp" data-lightbox-caption="Store Denim & Accessories Floor"><img src="images/store-interior-counter.webp" alt="Store Interior" loading="lazy" /><div class="lookbook-item__caption">Store Interior</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="tailored" data-lightbox-src="images/cat-formal-wear.jpg" data-lightbox-caption="Modern Tailored Blazer"><img src="images/cat-formal-wear.jpg" alt="Formal Blazer" loading="lazy" /><div class="lookbook-item__caption">Formal Tailoring</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="tailored" data-lightbox-src="images/cat-ethnic-wear.jpg" data-lightbox-caption="Bandhgala & Ivory Kurta"><img src="images/cat-ethnic-wear.jpg" alt="Ethnic Bandhgala" loading="lazy" /><div class="lookbook-item__caption">Festive Ethnic</div></div>
+          <div class="lookbook-item lookbook-item--md" data-gallery-type="streetwear" data-lightbox-src="images/jacket-racing-navy.jpg" data-lightbox-caption="CWOE July 98 Moto Racing Jacket"><img src="images/jacket-racing-navy.jpg" alt="CWOE July Navy Racing Jacket" loading="lazy" /><div class="lookbook-item__caption">Moto Racing Jacket</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="streetwear" data-lightbox-src="images/jacket-racing-back-98.jpg" data-lightbox-caption="Street Fighter 98 Racing Jackets (3 Shades)"><img src="images/jacket-racing-back-98.jpg" alt="Street Fighter 98 Back View" loading="lazy" /><div class="lookbook-item__caption">98 Race Back Edit</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="streetwear" data-lightbox-src="images/tshirt-enfants-3pack.jpg" data-lightbox-caption="Enfants Long-Sleeve Oversized Tees"><img src="images/tshirt-enfants-3pack.jpg" alt="Enfants Oversized Tees" loading="lazy" /><div class="lookbook-item__caption">Enfants Oversized Tee</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="streetwear" data-lightbox-src="images/tshirt-hollywood-5pack.jpg" data-lightbox-caption="Hollywood USA Raglan Waffle Tees (5 Shades)"><img src="images/tshirt-hollywood-5pack.jpg" alt="Hollywood USA Raglan Tees" loading="lazy" /><div class="lookbook-item__caption">Hollywood Raglan Tees</div></div>
+          <div class="lookbook-item lookbook-item--sm" data-gallery-type="streetwear" data-lightbox-src="images/tshirt-memory-textured.jpg" data-lightbox-caption="Memory Crinkle-Textured Dove Raglan Tee"><img src="images/tshirt-memory-textured.jpg" alt="Memory Textured Tees" loading="lazy" /><div class="lookbook-item__caption">Memory Textured Tee</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-glass"><div class="footer-grid"><div><img src="assets/logo-light.svg" alt="TRENDYBHAI22" class="footer-brand__logo" height="36" /><p>Solan's Gen-Z streetwear studio.</p></div><div><h4 class="footer-col__title">Explore</h4><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="collections.html">Collections</a></li><li><a href="new-arrivals.html">New Arrivals</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Visit Store</a></li><li><a href="admin.html">Store Admin</a></li></ul></div><div><h4 class="footer-col__title">Categories</h4><ul class="footer-links"><li><a href="collections.html?category=hoodies">Hoodies</a></li><li><a href="collections.html?category=jeans">Jeans</a></li><li><a href="collections.html?category=jackets">Jackets</a></li></ul></div><div><h4 class="footer-col__title">Store Info</h4><div class="footer-store-meta"><div><span data-store-address>Solan, HP</span></div><div><span data-store-phone>+91 98828 03921</span></div><div><a href="https://www.instagram.com/trendybhai22_solan/" data-instagram-link>@trendybhai22_solan</a></div></div></div></div></div></div></footer>
+
+  <button type="button" class="whatsapp-float" data-whatsapp-general aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="whatsapp-float__label">WhatsApp</span></button>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/catalog-overrides.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

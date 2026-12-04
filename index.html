@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRENDYBHAI22 | Aesthetic Gen-Z 3D Men's Streetwear Store — Solan, HP</title>
+  <meta name="description" content="Explore TRENDYBHAI22 — interactive 3D hoodies, oversized t-shirts, baggy streetwear, and curated men's fashion at Mall Road, Solan. Call or WhatsApp +91 98828 03921." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TRENDYBHAI22 — Aesthetic 3D Men's Streetwear" />
+  <meta property="og:description" content="Interactive 3D hoodie showcase, oversized tees, and streetwear at Anand Complex, Mall Road, Solan." />
+  <meta property="og:image" content="images/hoodie-perrobco-black.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ClothingStore",
+      "name": "TRENDYBHAI22",
+      "description": "Men's streetwear & fashion store in Solan, Himachal Pradesh.",
+      "image": "images/store-exterior-front.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2nd Floor, Anand Complex, Mall Road, Lawi Khurd",
+        "addressLocality": "Solan",
+        "addressRegion": "Himachal Pradesh",
+        "postalCode": "173212",
+        "addressCountry": "IN"
+      },
+      "telephone": "+91 98828 03921",
+      "sameAs": ["https://www.instagram.com/trendybhai22_solan/"],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "55"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Search Drawer -->
+  <div class="search-drawer" id="search-drawer" role="dialog" aria-label="Search catalog">
+    <div class="container">
+      <form class="search-drawer__form" id="global-search-form">
+        <input type="search" id="global-search-input" class="search-drawer__input" placeholder="Search hoodies, oversized tees, varsity jeans..." aria-label="Search" />
+        <button type="submit" class="btn btn--primary btn--sm">Search</button>
+        <button type="button" class="icon-btn" id="global-search-close" aria-label="Close">&times;</button>
+      </form>
+      <div class="search-drawer__results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Backdrop & Drawers -->
+  <div class="mobile-backdrop" id="mobile-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile menu">
+    <div>
+      <div class="mobile-drawer__head">
+        <img src="assets/logo-light.svg" alt="TRENDYBHAI22" height="28" />
+        <button type="button" class="icon-btn" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="mobile-drawer__nav">
+        <a href="index.html" class="mobile-drawer__link is-active">Home <span>&rarr;</span></a>
+        <a href="collections.html" class="mobile-drawer__link">Collections <span>&rarr;</span></a>
+        <a href="new-arrivals.html" class="mobile-drawer__link">New Arrivals <span>&rarr;</span></a>
+        <a href="gallery.html" class="mobile-drawer__link">Gallery <span>&rarr;</span></a>
+        <a href="about.html" class="mobile-drawer__link">About <span>&rarr;</span></a>
+        <a href="contact.html" class="mobile-drawer__link">Visit Store <span>&rarr;</span></a>
+        <a href="admin.html" class="mobile-drawer__link">Store Admin <span>&rarr;</span></a>
+        <button type="button" class="mobile-drawer__link" id="global-search-open" style="width:100%; text-align:left;">Search Catalog <span>&#8981;</span></button>
+      </nav>
+    </div>
+    <div class="mobile-drawer__footer">
+      <button type="button" class="btn btn--whatsapp" data-whatsapp-general>WhatsApp Store</button>
+    </div>
+  </aside>
+
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Style Bag">
+    <div>
+      <div class="mobile-drawer__head">
+        <span class="section-title gradient-text--glass" style="font-size: 1.9rem;">Style Bag</span>
+        <button type="button" class="icon-btn" id="bag-close-btn" aria-label="Close bag">&times;</button>
+      </div>
+    </div>
+    <div class="bag-items" id="bag-items-list"></div>
+    <div class="mobile-drawer__footer">
+      <div style="display:flex; justify-content:space-between; font-size:1.05rem;">
+        <span>Sample Total</span>
+        <strong id="bag-total-price">&#8377;0</strong>
+      </div>
+      <button type="button" class="btn btn--whatsapp" id="bag-whatsapp-btn">Enquire Bag on WhatsApp</button>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- 1. FUTURISTIC 3D HERO SECTION -->
+    <section class="hero-futuristic" id="hero-3d-showcase" aria-label="TRENDYBHAI22 3D Streetwear Hero">
+      <!-- Deep Spotlight & Volumetric Silver Glow -->
+      <div class="hero-futuristic__spotlight" aria-hidden="true"></div>
+
+      <!-- Sculptural Swept Geometric Wings Behind Center Hoodie -->
+      <div class="hero-futuristic__wings" aria-hidden="true">
+        <svg viewBox="0 0 1200 540" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="tbWingSilverL" x1="0" y1="120" x2="600" y2="420" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+              <stop offset="55%" stop-color="#E2E4E8" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#9A9EA6" stop-opacity="0.72" />
+            </linearGradient>
+            <linearGradient id="tbWingSilverR" x1="1200" y1="120" x2="600" y2="420" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+              <stop offset="55%" stop-color="#E2E4E8" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#9A9EA6" stop-opacity="0.72" />
+            </linearGradient>
+          </defs>
+          <!-- Left Swept Geometric Wing -->
+          <path d="M598 486L238 110C226 98 205 108 214 123L292 246L170 218C156 215 151 232 162 240L270 314L198 312C185 312 183 328 194 335L598 486Z" fill="url(#tbWingSilverL)" />
+          <!-- Right Swept Geometric Wing -->
+          <path d="M602 486L962 110C974 98 995 108 986 123L908 246L1030 218C1044 215 1049 232 1038 240L930 314L1002 312C1015 312 1017 328 1006 335L602 486Z" fill="url(#tbWingSilverR)" />
+        </svg>
+      </div>
+
+      <!-- Full-Stage WebGL 3D Canvas (GLB Hoodie + Left/Right Metallic Chrome Star Sculptures) -->
+      <canvas id="hero-3d-canvas" class="hero-futuristic__canvas" aria-label="Interactive 3D Oversized Hoodie"></canvas>
+
+      <!-- Minimal Luxury Top Header Integrated Over Pure Black Stage -->
+      <header class="hero-topbar">
+        <nav class="hero-topbar__left" aria-label="Primary hero navigation">
+          <a href="#hoodie-3d-showcase" class="hero-topbar__link">Shop</a>
+          <a href="collections.html" class="hero-topbar__link">Collections</a>
+          <a href="new-arrivals.html" class="hero-topbar__link">New Arrivals</a>
+        </nav>
+
+        <a href="index.html" class="hero-topbar__brand" aria-label="TRENDYBHAI22 Home">TRENDYBHAI22</a>
+
+        <div class="hero-topbar__right">
+          <a href="https://www.instagram.com/trendybhai22_solan/" target="_blank" rel="noopener noreferrer" class="hero-topbar__icon" data-instagram-link aria-label="Follow TRENDYBHAI22 on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <button type="button" class="hero-topbar__icon bag-btn" id="bag-open-btn" aria-label="Open Style Bag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="bag-btn__count" data-bag-count>0</span>
+          </button>
+          <button type="button" class="hero-topbar__icon" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Bottom Editorial Metadata & Controls -->
+      <div class="hero-futuristic__bottom">
+        <div class="hero-futuristic__bottom-left">
+          <span class="hero-futuristic__label" id="hero-variant-label">Sample Edition &bull; Solan Drop 01</span>
+          <h1 class="hero-futuristic__title" id="hero-variant-heading">
+            Futuristic Streetwear Redefined: Bold 3D Hoodie with Sculpted Silhouette
+          </h1>
+          <div class="hero-futuristic__cta-row">
+            <a href="collections.html?category=hoodies" class="hero-futuristic__shop-btn" id="hero-shop-btn">Shop Now</a>
+            <span class="hero-futuristic__variant-tag" id="hero-variant-name">Ivory Stone</span>
+          </div>
+        </div>
+
+        <div class="hero-futuristic__bottom-right">
+          <span class="hero-futuristic__label">Sample Price</span>
+          <div class="hero-futuristic__price" id="hero-variant-price">&#8377;2,299</div>
+          <div class="hero-futuristic__dots" id="hero-variant-dots" role="tablist" aria-label="Select 3D Hoodie Finish">
+            <button type="button" class="hero-dot is-active" data-hero-variant="0" aria-label="Ivory Stone Hoodie" aria-selected="true"></button>
+            <button type="button" class="hero-dot" data-hero-variant="1" aria-label="Obsidian Black Hoodie" aria-selected="false"></button>
+            <button type="button" class="hero-dot" data-hero-variant="2" aria-label="Chrome Ash Hoodie" aria-selected="false"></button>
+            <button type="button" class="hero-dot" data-hero-variant="3" aria-label="Deep Slate Hoodie" aria-selected="false"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Announcement Strip -->
+    <div class="announcement-bar" role="region" aria-label="Announcements">
+      <div class="container announcement-bar__inner">
+        <div class="announcement-bar__controls">
+          <button type="button" class="announcement-bar__btn" id="announcement-prev" aria-label="Previous">&lsaquo;</button>
+        </div>
+        <div class="announcement-bar__text">
+          <span class="announcement-bar__tag" id="announcement-tag">NEW DROP</span>
+          <span id="announcement-text">Explore our interactive 3D hoodie vault &amp; streetwear drops.</span>
+          <a href="#hoodie-3d-showcase" class="announcement-bar__link" id="announcement-link">Explore 3D Hoodies</a>
+        </div>
+        <div class="announcement-bar__controls">
+          <button type="button" class="announcement-bar__btn" id="announcement-next" aria-label="Next">&rsaquo;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. TRENDING NOW -->
+    <section class="section section--ivory" aria-labelledby="trending-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Most Wanted</span>
+            <h2 class="section-title" id="trending-heading">Trending Now</h2>
+          </div>
+          <a href="collections.html?badge=trending" class="section-action">View All &rarr;</a>
+        </div>
+        <div class="product-grid" id="homepage-trending"></div>
+      </div>
+    </section>
+
+    <!-- 3. 3D HOODIE COLLECTION (Three.js + GSAP ScrollTrigger) -->
+    <section class="hoodie-3d-section" id="hoodie-3d-showcase" aria-labelledby="hoodie-3d-heading">
+      <div class="hoodie-3d-sticky">
+        <div class="container hoodie-3d-layout">
+          <div class="hoodie-3d-info">
+            <div class="hoodie-3d-top-meta">
+              <span class="section-eyebrow">3D Hoodie Collection</span>
+              <span class="hoodie-3d-counter" id="hoodie-3d-counter">01 / 12</span>
+            </div>
+            <h2 class="hoodie-3d-heading" id="hoodie-3d-heading">Perrobco Clandestine Fleece Hoodie</h2>
+            <p class="hoodie-3d-subtitle" id="hoodie-3d-subtitle">Drop 01 &bull; Signature Black Edition</p>
+            <div class="hoodie-3d-specs">
+              <div><span>Fabric</span><strong id="hoodie-3d-fabric">400 GSM Cotton</strong></div>
+              <div><span>Shade</span><strong id="hoodie-3d-colour">Jet Black</strong></div>
+              <div><span>Price</span><strong id="hoodie-3d-price">&#8377;2,299</strong></div>
+            </div>
+            <div class="hoodie-3d-swatches" id="hoodie-3d-swatches" aria-label="Explore hoodie designs and colours"></div>
+            <div class="hoodie-3d-actions">
+              <button type="button" class="btn btn--primary btn--sm" id="hoodie-3d-bag-btn">Add to Bag</button>
+              <a href="product.html?id=tb-perrobco-fleece-hoodie" class="btn btn--glass btn--sm" id="hoodie-3d-details-btn">Details</a>
+              <button type="button" class="btn btn--whatsapp btn--sm" id="hoodie-3d-wa-btn">WhatsApp</button>
+            </div>
+          </div>
+
+          <div class="hoodie-3d-box" id="hoodie-3d-box" tabindex="0" aria-label="Interactive 3D hoodie model stack">
+            <canvas id="hoodie-three-canvas" class="hoodie-three-canvas"></canvas>
+            <div class="hoodie-3d-stage-fallback" id="hoodie-3d-stage-fallback"></div>
+            <div class="hoodie-3d-gesture-hint">Scroll, Zoom, Drag or Swipe 3D</div>
+          </div>
+
+          <div class="hoodie-3d-rail" aria-label="Hoodie layer selector">
+            <button type="button" class="hoodie-3d-nav-btn" id="hoodie-3d-prev" aria-label="Previous hoodie">&uarr;</button>
+            <div class="hoodie-3d-dots" id="hoodie-3d-dots"></div>
+            <button type="button" class="hoodie-3d-nav-btn" id="hoodie-3d-next" aria-label="Next hoodie">&darr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BEST SELLERS -->
+    <section class="section section--soft-white" aria-labelledby="bestsellers-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Wardrobe Icons</span>
+            <h2 class="section-title" id="bestsellers-heading">Best Sellers</h2>
+          </div>
+          <a href="collections.html?badge=bestseller" class="section-action">Shop All &rarr;</a>
+        </div>
+        <div class="product-grid" id="homepage-bestsellers"></div>
+      </div>
+    </section>
+
+    <!-- 5. NEW ARRIVALS -->
+    <section class="section section--beige" aria-labelledby="new-arrivals-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Fresh Drops</span>
+            <h2 class="section-title" id="new-arrivals-heading">New Arrivals</h2>
+          </div>
+          <a href="new-arrivals.html" class="section-action">Explore Drops &rarr;</a>
+        </div>
+        <div class="product-grid" id="homepage-new-arrivals"></div>
+      </div>
+    </section>
+
+    <!-- 6. MEN'S STREETWEAR -->
+    <section class="section section--ivory" aria-labelledby="streetwear-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Denim &amp; Outerwear</span>
+            <h2 class="section-title" id="streetwear-heading">Men's Streetwear</h2>
+          </div>
+          <a href="collections.html?category=jeans" class="section-action">View Streetwear &rarr;</a>
+        </div>
+        <div class="product-grid" id="homepage-streetwear"></div>
+      </div>
+    </section>
+
+    <!-- 7. OVERSIZED T-SHIRTS -->
+    <section class="section section--soft-white" aria-labelledby="tees-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">260 GSM Silhouettes</span>
+            <h2 class="section-title" id="tees-heading">Oversized T-Shirts</h2>
+          </div>
+          <a href="collections.html?category=oversized-t-shirts" class="section-action">Shop Tees &rarr;</a>
+        </div>
+        <div class="product-grid" id="homepage-oversized-tees"></div>
+      </div>
+    </section>
+
+    <!-- 8. HOODIES COLLECTION -->
+    <section class="section section--beige" aria-labelledby="hoodies-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Heavyweight Fleece</span>
+            <h2 class="section-title" id="hoodies-heading">Hoodies Collection</h2>
+          </div>
+          <a href="collections.html?category=hoodies" class="section-action">All Hoodies &rarr;</a>
+        </div>
+        <div class="product-grid" id="homepage-hoodies"></div>
+      </div>
+    </section>
+
+    <!-- 9. CUSTOMER REVIEWS -->
+    <section class="section section--ivory" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Store Rating</span>
+            <h2 class="section-title" id="reviews-heading">Customer Reviews</h2>
+          </div>
+          <div class="reviews-summary-pill">
+            <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span data-store-rating>4.9 &#9733; (55 Reviews)</span>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal-card">
+            <span class="testimonial-card__badge">Review Slot 01</span>
+            <p>"Editable review space — share authentic customer feedback from your Solan store shoppers."</p>
+            <div class="testimonial-card__name">[Customer Name]</div>
+          </article>
+          <article class="testimonial-card reveal-card">
+            <span class="testimonial-card__badge">Review Slot 02</span>
+            <p>"Editable review space — highlight hoodie GSM quality, denim fits, or WhatsApp service."</p>
+            <div class="testimonial-card__name">[Customer Name]</div>
+          </article>
+          <article class="testimonial-card reveal-card">
+            <span class="testimonial-card__badge">Review Slot 03</span>
+            <p>"Editable review space — add verified shopper comments from @trendybhai22_solan."</p>
+            <div class="testimonial-card__name">[Customer Name]</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-glass">
+        <div class="footer-grid">
+          <div>
+            <img src="assets/logo-light.svg" alt="TRENDYBHAI22" class="footer-brand__logo" width="180" height="36" />
+            <p style="margin-bottom: 1rem;">Men's luxury streetwear &amp; physical fashion studio in Solan.</p>
+            <button type="button" class="btn btn--whatsapp btn--sm" data-whatsapp-general>WhatsApp Store</button>
+          </div>
+          <div>
+            <h4 class="footer-col__title">Explore</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="collections.html">Collections</a></li>
+              <li><a href="new-arrivals.html">New Arrivals</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Visit Store</a></li>
+              <li><a href="admin.html">Store Admin</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-col__title">Categories</h4>
+            <ul class="footer-links">
+              <li><a href="collections.html?category=hoodies">Hoodies</a></li>
+              <li><a href="collections.html?category=oversized-t-shirts">Oversized Tees</a></li>
+              <li><a href="collections.html?category=jeans">Baggy Jeans</a></li>
+              <li><a href="collections.html?category=jackets">Jackets</a></li>
+              <li><a href="collections.html?category=formal-wear">Formal &amp; Ethnic</a></li>
+            </ul>
+          </div>
+          <div class="footer-col--store">
+            <h4 class="footer-col__title">Store Info</h4>
+            <div class="footer-store-meta">
+              <div>Address: <span data-store-address>2nd Floor, Anand Complex, Mall Road, Solan</span></div>
+              <div>Phone: <span data-store-phone>+91 98828 03921</span></div>
+              <div>Instagram: <a href="https://www.instagram.com/trendybhai22_solan/" target="_blank" rel="noopener noreferrer" data-instagram-link>@trendybhai22_solan</a></div>
+              <div>Rating: <span data-store-rating>4.9 &#9733; (55 Reviews)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 TRENDYBHAI22. Sample lookbook items editable in js/products.js.</p>
+          <p>Solan, Himachal Pradesh</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" class="whatsapp-float" data-whatsapp-general aria-label="WhatsApp TRENDYBHAI22">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+    <span class="whatsapp-float__label">WhatsApp</span>
+  </button>
+
+  <!-- Three.js + GLTFLoader + GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/catalog-overrides.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
